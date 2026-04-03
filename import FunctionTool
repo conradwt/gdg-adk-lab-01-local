@@ -1,0 +1,173 @@
+Help on module google.adk.tools.function_tool in google.adk.tools:
+
+NNAAMMEE
+    google.adk.tools.function_tool
+
+DDEESSCCRRIIPPTTIIOONN
+    # Copyright 2026 Google LLC
+    #
+    # Licensed under the Apache License, Version 2.0 (the "License");
+    # you may not use this file except in compliance with the License.
+    # You may obtain a copy of the License at
+    #
+    #     http://www.apache.org/licenses/LICENSE-2.0
+    #
+    # Unless required by applicable law or agreed to in writing, software
+    # distributed under the License is distributed on an "AS IS" BASIS,
+    # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    # See the License for the specific language governing permissions and
+    # limitations under the License.
+
+CCLLAASSSSEESS
+    google.adk.tools.base_tool.BaseTool(abc.ABC)
+        FunctionTool
+
+    class FFuunnccttiioonnTTooooll(google.adk.tools.base_tool.BaseTool)
+     |  FunctionTool(func: 'Callable[..., Any]', *, require_confirmation: 'Union[bool, Callable[..., bool]]' = False)
+     |
+     |  A tool that wraps a user-defined Python function.
+     |
+     |  Attributes:
+     |    func: The function to wrap.
+     |
+     |  Method resolution order:
+     |      FunctionTool
+     |      google.adk.tools.base_tool.BaseTool
+     |      abc.ABC
+     |      builtins.object
+     |
+     |  Methods defined here:
+     |
+     |  ____iinniitt____(self, func: 'Callable[..., Any]', *, require_confirmation: 'Union[bool, Callable[..., bool]]' = False)
+     |      Initializes the FunctionTool. Extracts metadata from a callable object.
+     |
+     |      Args:
+     |        func: The function to wrap.
+     |        require_confirmation: Whether this tool requires confirmation. A boolean or
+     |          a callable that takes the function's arguments and returns a boolean. If
+     |          the callable returns True, the tool will require confirmation from the
+     |          user.
+     |
+     |  async rruunn__aassyynncc(self, *, args: 'dict[str, Any]', tool_context: 'ToolContext') -> 'Any'
+     |      Runs the tool with the given arguments and context.
+     |
+     |      NOTE:
+     |        - Required if this tool needs to run at the client side.
+     |        - Otherwise, can be skipped, e.g. for a built-in GoogleSearch tool for
+     |          Gemini.
+     |
+     |      Args:
+     |        args: The LLM-filled arguments.
+     |        tool_context: The context of the tool.
+     |
+     |      Returns:
+     |        The result of running the tool.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data and other attributes defined here:
+     |
+     |  ____aabbssttrraaccttmmeetthhooddss____ = frozenset()
+     |
+     |  ____aannnnoottaattiioonnss____ = {}
+     |
+     |  ----------------------------------------------------------------------
+     |  Methods inherited from google.adk.tools.base_tool.BaseTool:
+     |
+     |  async pprroocceessss__llllmm__rreeqquueesstt(self, *, tool_context: 'ToolContext', llm_request: 'LlmRequest') -> 'None'
+     |      Processes the outgoing LLM request for this tool.
+     |
+     |      Use cases:
+     |      - Most common use case is adding this tool to the LLM request.
+     |      - Some tools may just preprocess the LLM request before it's sent out.
+     |
+     |      Args:
+     |        tool_context: The context of the tool.
+     |        llm_request: The outgoing LLM request, mutable this method.
+     |
+     |  ----------------------------------------------------------------------
+     |  Class methods inherited from google.adk.tools.base_tool.BaseTool:
+     |
+     |  ffrroomm__ccoonnffiigg(config: 'ToolArgsConfig', config_abs_path: 'str') -> 'SelfTool'
+     |      Creates a tool instance from a config.
+     |
+     |      This default implementation uses inspect to automatically map config values
+     |      to constructor arguments based on their type hints. Subclasses should
+     |      override this method for custom initialization logic.
+     |
+     |      Args:
+     |        config: The config for the tool.
+     |        config_abs_path: The absolute path to the config file that contains the
+     |          tool config.
+     |
+     |      Returns:
+     |        The tool instance.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors inherited from google.adk.tools.base_tool.BaseTool:
+     |
+     |  ____ddiicctt____
+     |      dictionary for instance variables
+     |
+     |  ____wweeaakkrreeff____
+     |      list of weak references to the object
+     |
+     |  ----------------------------------------------------------------------
+     |  Data and other attributes inherited from google.adk.tools.base_tool.BaseTool:
+     |
+     |  ccuussttoomm__mmeettaaddaattaa = None
+     |
+     |  iiss__lloonngg__rruunnnniinngg = False
+
+DDAATTAA
+    CCaallllaabbllee = typing.Callable
+        Deprecated alias to collections.abc.Callable.
+
+        Callable[[int], str] signifies a function that takes a single
+        parameter of type int and returns a str.
+
+        The subscription syntax must always be used with exactly two
+        values: the argument list and the return type.
+        The argument list must be a list of types, a ParamSpec,
+        Concatenate or ellipsis. The return type must be a single type.
+
+        There is no syntax to indicate optional or keyword arguments;
+        such function types are rarely used as callback types.
+
+    OOppttiioonnaall = typing.Optional
+        Optional[X] is equivalent to Union[X, None].
+
+    UUnniioonn = typing.Union
+        Union type; Union[X, Y] means either X or Y.
+
+        On Python 3.10 and higher, the | operator
+        can also be used to denote unions;
+        X | Y means the same thing to the type checker as Union[X, Y].
+
+        To define a union, use e.g. Union[int, str]. Details:
+        - The arguments must be types and there must be at least one.
+        - None as an argument is a special case and is replaced by
+          type(None).
+        - Unions of unions are flattened, e.g.::
+
+            assert Union[Union[int, str], float] == Union[int, str, float]
+
+        - Unions of a single argument vanish, e.g.::
+
+            assert Union[int] == int  # The constructor actually returns int
+
+        - Redundant arguments are skipped, e.g.::
+
+            assert Union[int, str, int] == Union[int, str]
+
+        - When comparing unions, the argument order is ignored, e.g.::
+
+            assert Union[int, str] == Union[str, int]
+
+        - You cannot subclass or instantiate a union.
+        - You can use Optional[X] as a shorthand for Union[X, None].
+
+    llooggggeerr = <Logger google_adk.google.adk.tools.function_tool (WARNING)>
+
+FFIILLEE
+    /Users/conradwt/machine-learning-academy.dir/gdg-adk-lab-01/.venv/lib/python3.12/site-packages/google/adk/tools/function_tool.py
+

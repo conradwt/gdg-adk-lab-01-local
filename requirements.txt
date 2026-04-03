@@ -1,0 +1,5 @@
+litellm
+google-adk
+python-dotenv
+scikit-learn>=1.8.0
+duckduckgo-search
